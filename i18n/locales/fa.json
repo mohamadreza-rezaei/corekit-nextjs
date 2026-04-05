@@ -1,0 +1,16 @@
+{
+  "common": {
+    "appName": "کورکیت",
+    "home": "خانه",
+    "about": "درباره",
+    "contact": "تماس"
+  },
+  "header": {
+    "toggleTheme": "تغییر تم",
+    "toggleLanguage": "تغییر زبان"
+  },
+  "home": {
+    "welcome": "به کورکیت خوش آمدید",
+    "description": "قالب استارتر نکست‌جی‌اس شما"
+  }
+}

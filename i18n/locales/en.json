@@ -1,0 +1,16 @@
+{
+  "common": {
+    "appName": "CoreKit",
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "toggleTheme": "Toggle theme",
+    "toggleLanguage": "Change language"
+  },
+  "home": {
+    "welcome": "Welcome to CoreKit",
+    "description": "Your Next.js starter template"
+  }
+}

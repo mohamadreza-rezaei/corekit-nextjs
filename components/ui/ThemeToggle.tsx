@@ -5,9 +5,6 @@ import { useTheme } from '@/contexts/ThemeContext';
 export function ThemeToggle() {
     const { theme, toggleTheme } = useTheme();
 
-    console.log('Current theme:', theme);
-    console.log('HTML class:', document.documentElement.className);
-
     return (
         <button
             onClick={toggleTheme}
