@@ -7,7 +7,7 @@ import { LanguageProvider } from '@/contexts/LanguageContext';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
 import { getTranslation } from '@/utils/translations';
-import { defaultLanguage } from '@/i18n/config';
+import { getThemeFromCookie, getLanguageFromCookie } from '@/utils/cookies';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -16,26 +16,22 @@ export const metadata: Metadata = {
     description: 'Next.js Template for CoreKit',
 };
 
-// تابع برای گرفتن تم از کوکی در سمت سرور
-function getInitialTheme(): 'light' | 'dark' {
-  // این در سمت سرور اجرا میشه
-  // میتونی از cookies() نکست هم استفاده کنی
-  return 'light'; // پیش‌فرض
-}
-
-export default function RootLayout({
-                                       children,
-                                   }: {
+export default async function RootLayout({
+                                             children,
+                                         }: {
     children: React.ReactNode;
 }) {
-    const initialTheme = getInitialTheme();
-    const t = (key: string) => getTranslation(defaultLanguage, key);
+    // خواندن کوکی در سمت سرور (async)
+    const theme = await getThemeFromCookie();
+    const language = await getLanguageFromCookie();
+
+    const t = (key: string) => getTranslation(language, key);
 
     return (
-        <html lang={defaultLanguage} dir="ltr" suppressHydrationWarning>
+        <html lang={language} dir={language === 'fa' ? 'rtl' : 'ltr'} suppressHydrationWarning>
         <body className={`${inter.className} bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100`}>
-        <ThemeProvider initialTheme={initialTheme}>
-            <LanguageProvider>
+        <ThemeProvider initialTheme={theme}>
+            <LanguageProvider initialLanguage={language}>
                 <div className="min-h-screen">
                     <header className="border-b dark:border-gray-800">
                         <nav className="container mx-auto px-4 py-4 flex justify-between items-center">

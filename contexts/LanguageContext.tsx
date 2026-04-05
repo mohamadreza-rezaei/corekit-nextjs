@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
-import { type Language, languageConfig, defaultLanguage } from '@/i18n/config';
+import { type Language, languageConfig } from '@/i18n/config';
 
 type LanguageContextType = {
     language: Language;
@@ -12,8 +12,14 @@ type LanguageContextType = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguageState] = useState<Language>(defaultLanguage);
+export function LanguageProvider({
+                                     children,
+                                     initialLanguage = 'en'
+                                 }: {
+    children: ReactNode;
+    initialLanguage?: Language;
+}) {
+    const [language, setLanguageState] = useState<Language>(initialLanguage);
     const [mounted, setMounted] = useState(false);
 
     const dir = languageConfig[language].dir;
@@ -24,10 +30,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         document.documentElement.lang = language;
     }, [dir, language]);
 
-    // خوندن زبان از localStorage یا کوکی
+    // خواندن زبان از localStorage (فقط برای تغییرات بعدی)
     useEffect(() => {
         setMounted(true);
 
+        // اگه زبان از کوکی/SSR گرفته شده، از localStorage استفاده نکن
+        // چون ممکنه کاربر قبلاً زبان دیگه‌ای انتخاب کرده باشه
         const storedLang = localStorage.getItem('language') as Language | null;
         if (storedLang && (storedLang === 'en' || storedLang === 'fa')) {
             setLanguageState(storedLang);
