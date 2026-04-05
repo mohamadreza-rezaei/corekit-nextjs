@@ -1,11 +1,12 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
-import { type Language, languageConfig } from '@/i18n/config';
+import { type Language, locales } from '@/i18n/config';
 
 type LanguageContextType = {
     language: Language;
     dir: 'ltr' | 'rtl';
+    locale: typeof locales[Language];
     setLanguage: (lang: Language) => void;
     toggleLanguage: () => void;
 };
@@ -22,7 +23,8 @@ export function LanguageProvider({
     const [language, setLanguageState] = useState<Language>(initialLanguage);
     const [mounted, setMounted] = useState(false);
 
-    const dir = languageConfig[language].dir;
+    const dir = locales[language].dir;
+    const locale = locales[language];
 
     // اعمال dir به html
     useEffect(() => {
@@ -30,7 +32,7 @@ export function LanguageProvider({
         document.documentElement.lang = language;
     }, [dir, language]);
 
-    // خواندن زبان از localStorage (فقط برای تغییرات بعدی)
+    // خواندن زبان از localStorage
     useEffect(() => {
         setMounted(true);
 
@@ -53,7 +55,7 @@ export function LanguageProvider({
     }, [language, setLanguage]);
 
     return (
-        <LanguageContext.Provider value={{ language, dir, setLanguage, toggleLanguage }}>
+        <LanguageContext.Provider value={{ language, dir, locale, setLanguage, toggleLanguage }}>
             {children}
         </LanguageContext.Provider>
     );
