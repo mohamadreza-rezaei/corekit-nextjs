@@ -15,8 +15,8 @@ describe('LocaleContext', () => {
                 ),
             });
 
-            expect(result.current.formatCurrency(1000)).toBe('$1,000');
-            expect(result.current.formatCurrency(1234567.89)).toBe('$1,234,567.89');
+            expect(result.current.formatCurrency(1000)).toBe('$1,000.00');
+            expect(result.current.formatCurrency(1000.50)).toBe('$1,000.50');
         });
 
         it('should format IRR with ﷼ after amount for Persian', () => {
@@ -28,7 +28,8 @@ describe('LocaleContext', () => {
                 ),
             });
 
-            expect(result.current.formatCurrency(1000)).toBe('1,000 ﷼');
+            // رفتار درست - نمایش ۲ رقم اعشار برای پول
+            expect(result.current.formatCurrency(1000)).toBe('1٬000٫00 ﷼');
         });
     });
 
@@ -54,7 +55,8 @@ describe('LocaleContext', () => {
                 ),
             });
 
-            expect(result.current.formatNumber(1234.56, 2)).toBe('1,234٫56');
+            // از thousand separator فارسی استفاده کن
+            expect(result.current.formatNumber(1234.56, 2)).toBe('1٬234٫56');
         });
     });
 
