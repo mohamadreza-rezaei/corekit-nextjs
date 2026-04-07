@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: corekit-nextjs-config
+  labels:
+    app: corekit-nextjs
+data:
+  api_url: "https://api.example.com"
+  app_url: "https://app.example.com"

@@ -1,0 +1,44 @@
+deploy:staging:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  environment:
+    name: staging
+    url: https://staging.example.com
+    on_stop: stop:staging
+  script:
+    - kubectl config use-context staging
+    - kubectl set image deployment/corekit-nextjs app=$DOCKER_IMAGE:$DOCKER_TAG -n corekit
+    - kubectl rollout status deployment/corekit-nextjs -n corekit --timeout=300s
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+  needs:
+    - build:docker
+
+stop:staging:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  environment:
+    name: staging
+    action: stop
+  script:
+    - kubectl config use-context staging
+    - kubectl scale deployment/corekit-nextjs --replicas=0 -n corekit
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  when: manual
+
+deploy:production:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  environment:
+    name: production
+    url: https://app.example.com
+  script:
+    - kubectl config use-context production
+    - kubectl set image deployment/corekit-nextjs app=$DOCKER_IMAGE:$DOCKER_TAG -n corekit
+    - kubectl rollout status deployment/corekit-nextjs -n corekit --timeout=300s
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  needs:
+    - build:docker
