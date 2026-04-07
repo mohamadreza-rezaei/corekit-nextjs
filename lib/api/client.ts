@@ -1,4 +1,3 @@
-// src/lib/api/client.ts
 
 import { endpoints, publicEndpoints } from './endpoints';
 import {
@@ -12,10 +11,6 @@ import {
 } from './errors';
 import type { RequestConfig, ApiResponse, ApiErrorResponse } from './types';
 
-/**
- * کلاس API Client - الگوی Repository
- * مدیریت تمام درخواست‌های HTTP
- */
 class ApiClient {
     private baseUrl: string;
     private accessToken: string | null = null;
@@ -26,32 +21,20 @@ class ApiClient {
         this.baseUrl = baseUrl;
     }
 
-    /**
-     * تنظیم توکن‌های احراز هویت
-     */
     setTokens(accessToken: string, refreshToken?: string): void {
         this.accessToken = accessToken;
         this.refreshToken = refreshToken || null;
     }
 
-    /**
-     * پاک کردن توکن‌ها
-     */
     clearTokens(): void {
         this.accessToken = null;
         this.refreshToken = null;
     }
 
-    /**
-     * تنظیم callback برای زمانی که توکن منقضی میشه
-     */
     setOnUnauthorized(callback: () => void): void {
         this.onUnauthorized = callback;
     }
 
-    /**
-     * دریافت header های پیش‌فرض
-     */
     private getDefaultHeaders(): HeadersInit {
         const headers: HeadersInit = {
             'Content-Type': 'application/json',
@@ -65,11 +48,9 @@ class ApiClient {
         return headers;
     }
 
-    /**
-     * ساخت URL کامل
-     */
     private buildUrl(endpoint: string, params?: Record<string, string | number>): string {
         let url = endpoint;
+
 
         if (params) {
             const searchParams = new URLSearchParams(
@@ -81,9 +62,6 @@ class ApiClient {
         return url;
     }
 
-    /**
-     * تبدیل خطا به نوع مناسب
-     */
     private handleError(status: number, data: ApiErrorResponse): ApiError {
         const message = data.message || 'An error occurred';
 
@@ -105,16 +83,12 @@ class ApiClient {
         }
     }
 
-    /**
-     * ارسال درخواست
-     */
     async request<T>(
         endpoint: string,
         config: RequestConfig = {}
     ): Promise<ApiResponse<T>> {
         const { method = 'GET', headers = {}, body, timeout = 30000 } = config;
 
-        // بررسی اینکه آدرس کامل باشه یا نسبی
         const url = endpoint.startsWith('http') ? endpoint : this.buildUrl(endpoint);
 
         const controller = new AbortController();
@@ -137,7 +111,6 @@ class ApiClient {
             const data = await response.json();
 
             if (!response.ok) {
-                // اگه 401 بود و callback تنظیم شده، اجرا کن
                 if (response.status === 401 && this.onUnauthorized) {
                     this.onUnauthorized();
                 }
@@ -152,25 +125,20 @@ class ApiClient {
         } catch (error) {
             clearTimeout(timeoutId);
 
-            // اگه خطای network باشه
             if (error instanceof TypeError && error.message.includes('fetch')) {
                 throw new NetworkError('Network error. Please check your connection.');
             }
 
-            // اگه قبلاً ApiError باشه، همون رو برگردون
             if (error instanceof ApiError) {
                 throw error;
             }
 
-            // خطای ناشناخته
             throw new ApiError(
                 error instanceof Error ? error.message : 'Unknown error',
                 0
             );
         }
     }
-
-    // متدهای کمکی برای هر HTTP method
 
     async get<T>(endpoint: string, params?: Record<string, string | number>): Promise<ApiResponse<T>> {
         return this.request<T>(endpoint, { method: 'GET' });
@@ -195,5 +163,4 @@ class ApiClient {
 
 export { ApiClient };
 
-// Export یه instance آماده
 export const apiClient = new ApiClient();

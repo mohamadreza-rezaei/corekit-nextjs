@@ -3,7 +3,6 @@ import { authService } from '@/services/auth';
 import { apiClient } from '@/lib/api/client';
 import { endpoints } from '@/lib/api/endpoints';
 
-// Mock کردن apiClient
 vi.mock('@/lib/api/client', () => ({
     apiClient: {
         post: vi.fn(),

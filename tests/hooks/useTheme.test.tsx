@@ -1,10 +1,9 @@
-// tests/hooks/useTheme.test.tsx
+
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { ThemeProvider, useTheme } from '@/contexts/ThemeContext';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 describe('ThemeContext', () => {
-    // wrapper برای wrap کردن کامپوننت با Context Provider
     const wrapper = ({ children }: { children: React.ReactNode }) => (
         <ThemeProvider initialTheme="light">{children}</ThemeProvider>
     );

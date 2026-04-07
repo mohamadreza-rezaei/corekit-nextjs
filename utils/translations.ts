@@ -26,14 +26,13 @@ export function getTranslation(lang: Language, key: string): string {
         if (value && typeof value === 'object' && k in value) {
             value = (value as Record<string, unknown>)[k];
         } else {
-            return key; // اگه ترجمه پیدا نشد، کلید رو برگردون
+            return key;
         }
     }
 
     return typeof value === 'string' ? value : key;
 }
 
-// هوک برای استفاده در کامپوننت‌ها
 export function useTranslation(lang: Language) {
     return {
         t: (key: string) => getTranslation(lang, key),

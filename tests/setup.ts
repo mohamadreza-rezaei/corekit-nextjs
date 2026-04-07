@@ -1,14 +1,12 @@
-// tests/setup.ts
+
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 
-// cleanup بعد از هر تست برای جلوگیری از memory leak
 afterEach(() => {
     cleanup();
 });
 
-// Mock localStorage
 const localStorageMock = (() => {
     let store: Record<string, string> = {};
     return {
@@ -27,7 +25,6 @@ Object.defineProperty(document, 'cookie', {
     writable: true,
 });
 
-// Mock matchMedia برای تست دارک مود
 Object.defineProperty(window, 'matchMedia', {
     writable: true,
     value: vi.fn().mockImplementation((query: string) => ({

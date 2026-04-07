@@ -1,8 +1,4 @@
-// src/lib/api/errors.ts
 
-/**
- * خطای پایه API
- */
 export class ApiError extends Error {
     constructor(
         message: string,
@@ -15,9 +11,6 @@ export class ApiError extends Error {
     }
 }
 
-/**
- * خطای عدم احراز هویت (401)
- */
 export class UnauthorizedError extends ApiError {
     constructor(message = 'Unauthorized') {
         super(message, 401, 'UNAUTHORIZED');
@@ -25,9 +18,6 @@ export class UnauthorizedError extends ApiError {
     }
 }
 
-/**
- * خطای دسترسی ممنوع (403)
- */
 export class ForbiddenError extends ApiError {
     constructor(message = 'Forbidden') {
         super(message, 403, 'FORBIDDEN');
@@ -35,9 +25,6 @@ export class ForbiddenError extends ApiError {
     }
 }
 
-/**
- * خطای پیدا نشدن (404)
- */
 export class NotFoundError extends ApiError {
     constructor(message = 'Resource not found') {
         super(message, 404, 'NOT_FOUND');
@@ -45,9 +32,6 @@ export class NotFoundError extends ApiError {
     }
 }
 
-/**
- * خطای اعتبارسنجی (422)
- */
 export class ValidationError extends ApiError {
     constructor(message: string, public errors?: Record<string, string[]>) {
         super(message, 422, 'VALIDATION_ERROR', errors);
@@ -55,9 +39,6 @@ export class ValidationError extends ApiError {
     }
 }
 
-/**
- * خطای سرور (5xx)
- */
 export class ServerError extends ApiError {
     constructor(message = 'Internal server error') {
         super(message, 500, 'SERVER_ERROR');
@@ -65,9 +46,6 @@ export class ServerError extends ApiError {
     }
 }
 
-/**
- * خطای شبکه
- */
 export class NetworkError extends Error {
     constructor(message = 'Network error') {
         super(message);

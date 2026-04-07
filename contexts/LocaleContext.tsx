@@ -22,11 +22,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
         const { symbol, position } = locale.currency;
         const { decimal, thousand } = locale.numberFormat;
 
-        // تبدیل به string با اعشار مناسب
         const fixed = amount.toFixed(2);
         const [integerPart, decimalPart] = fixed.split('.');
 
-        // فرمت هزارگان
         const formatted = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, thousand);
 
         const result = `${formatted}${decimal}${decimalPart}`;
@@ -40,11 +38,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const formatNumber = (num: number, decimals: number = 0): string => {
         const { decimal, thousand } = locale.numberFormat;
 
-        // استفاده از toFixed برای حفظ اعشار
         const fixed = num.toFixed(decimals);
         const [integerPart, decimalPart] = fixed.split('.');
 
-        // فرمت هزارگان با regex
         const formatted = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, thousand);
 
         return decimals > 0 ? `${formatted}${decimal}${decimalPart}` : formatted;

@@ -1,4 +1,4 @@
-// i18n/config.ts
+
 export type Language = 'en' | 'fa';
 
 export type Direction = 'ltr' | 'rtl';
@@ -8,7 +8,7 @@ export interface LocaleConfig {
     name: string;
     nativeName: string;
     dir: Direction;
-    flag: string;  // اضافه شد
+    flag: string;
     font: {
         family: string;
         variable: string;
@@ -73,7 +73,6 @@ export const locales: Record<Language, LocaleConfig> = {
     },
 };
 
-// اضافه کردن export languages برای سازگاری با کد قبلی
 export const languages = Object.values(locales);
 
 export const defaultLanguage: Language = 'en';

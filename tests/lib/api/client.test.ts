@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ApiClient } from '@/lib/api/client';
 import { UnauthorizedError, ValidationError, NetworkError } from '@/lib/api/errors';
 
-// Mock کردن fetch
 global.fetch = vi.fn();
 
 describe('ApiClient', () => {

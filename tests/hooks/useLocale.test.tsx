@@ -1,4 +1,4 @@
-// tests/hooks/useLocale.test.tsx
+
 import { renderHook } from '@testing-library/react';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { LocaleProvider, useLocale } from '@/contexts/LocaleContext';
@@ -28,7 +28,6 @@ describe('LocaleContext', () => {
                 ),
             });
 
-            // رفتار درست - نمایش ۲ رقم اعشار برای پول
             expect(result.current.formatCurrency(1000)).toBe('1٬000٫00 ﷼');
         });
     });
@@ -55,7 +54,6 @@ describe('LocaleContext', () => {
                 ),
             });
 
-            // از thousand separator فارسی استفاده کن
             expect(result.current.formatNumber(1234.56, 2)).toBe('1٬234٫56');
         });
     });

@@ -26,18 +26,14 @@ export function LanguageProvider({
     const dir = locales[language].dir;
     const locale = locales[language];
 
-    // اعمال dir به html
     useEffect(() => {
         document.documentElement.dir = dir;
         document.documentElement.lang = language;
     }, [dir, language]);
 
-    // خواندن زبان از localStorage
     useEffect(() => {
         setMounted(true);
 
-        // اگه زبان از کوکی/SSR گرفته شده، از localStorage استفاده نکن
-        // چون ممکنه کاربر قبلاً زبان دیگه‌ای انتخاب کرده باشه
         const storedLang = localStorage.getItem('language') as Language | null;
         if (storedLang && (storedLang === 'en' || storedLang === 'fa')) {
             setLanguageState(storedLang);

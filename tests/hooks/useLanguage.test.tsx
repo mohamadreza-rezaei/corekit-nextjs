@@ -1,4 +1,4 @@
-// tests/hooks/useLanguage.test.tsx
+
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { LanguageProvider, useLanguage } from '@/contexts/LanguageContext';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
