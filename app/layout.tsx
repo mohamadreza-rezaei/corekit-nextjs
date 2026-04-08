@@ -7,6 +7,7 @@ import { LocaleProvider } from '@/contexts/LocaleContext';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { getThemeFromCookie, getLanguageFromCookie } from '@/utils/cookies';
 import { locales } from '@/i18n/config';
+import {Providers} from "@/app/providers";
 
 const inter = Inter({
     subsets: ['latin'],
@@ -54,7 +55,9 @@ export default async function RootLayout({
             <LanguageProvider initialLanguage={language}>
                 <LocaleProvider>
                     <MainLayout>
-                        {children}
+                        <Providers>
+                            {children}
+                        </Providers>
                     </MainLayout>
                 </LocaleProvider>
             </LanguageProvider>
