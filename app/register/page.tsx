@@ -6,8 +6,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { getTranslation } from '@/utils/translations';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
@@ -33,7 +34,8 @@ const registerSchema = z.object({
 type RegisterFormData = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
-    const { t } = useTranslation();
+    const { language } = useLanguage();
+    const t = (key: string) => getTranslation(language, key);
     const router = useRouter();
     const { register: registerUser } = useAuth();
     const [error, setError] = useState('');
@@ -67,20 +69,20 @@ export default function RegisterPage() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
+            <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
                 <Loading size="lg" />
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
-            <div className="max-w-md w-full space-y-8">
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4">
+            <div className="max-w-md w-full space-y-8 bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md">
                 <div className="text-center">
-                    <h2 className="text-3xl font-bold text-gray-900">
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
                         {t('auth.register.title')}
                     </h2>
-                    <p className="mt-2 text-sm text-gray-600">
+                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                         {t('auth.register.subtitle')}
                     </p>
                 </div>
@@ -128,9 +130,9 @@ export default function RegisterPage() {
                         {t('auth.register.submit')}
                     </Button>
 
-                    <p className="text-center text-sm text-gray-600">
+                    <p className="text-center text-sm text-gray-600 dark:text-gray-400">
                         {t('auth.register.hasAccount')}{' '}
-                        <Link href="/login" className="text-blue-600 hover:text-blue-500 font-medium">
+                        <Link href="/login" className="text-blue-600 hover:text-blue-500 font-medium dark:text-blue-400">
                             {t('auth.register.login')}
                         </Link>
                     </p>

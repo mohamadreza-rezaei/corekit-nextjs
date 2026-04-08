@@ -6,8 +6,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { getTranslation } from '@/utils/translations';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
@@ -27,7 +28,8 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
-    const { t } = useTranslation();
+    const { language } = useLanguage();
+    const t = (key: string) => getTranslation(language, key);
     const router = useRouter();
     const { login } = useAuth();
     const [error, setError] = useState('');
@@ -57,20 +59,20 @@ export default function LoginPage() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
+            <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
                 <Loading size="lg" />
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
-            <div className="max-w-md w-full space-y-8">
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4">
+            <div className="max-w-md w-full space-y-8 bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md">
                 <div className="text-center">
-                    <h2 className="text-3xl font-bold text-gray-900">
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
                         {t('auth.login.title')}
                     </h2>
-                    <p className="mt-2 text-sm text-gray-600">
+                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                         {t('auth.login.subtitle')}
                     </p>
                 </div>
@@ -103,7 +105,7 @@ export default function LoginPage() {
                     <div className="flex items-center justify-between">
                         <Link
                             href="/forgot-password"
-                            className="text-sm text-blue-600 hover:text-blue-500"
+                            className="text-sm text-blue-600 hover:text-blue-500 dark:text-blue-400"
                         >
                             {t('auth.login.forgotPassword')}
                         </Link>
@@ -118,9 +120,9 @@ export default function LoginPage() {
                         {t('auth.login.submit')}
                     </Button>
 
-                    <p className="text-center text-sm text-gray-600">
+                    <p className="text-center text-sm text-gray-600 dark:text-gray-400">
                         {t('auth.login.noAccount')}{' '}
-                        <Link href="/register" className="text-blue-600 hover:text-blue-500 font-medium">
+                        <Link href="/register" className="text-blue-600 hover:text-blue-500 font-medium dark:text-blue-400">
                             {t('auth.login.register')}
                         </Link>
                     </p>
