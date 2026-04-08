@@ -4,13 +4,15 @@ import { endpoints } from '@/lib/api/endpoints';
 import type { AuthTokens, User, ApiResponse } from '@/lib/api/types';
 
 export interface LoginCredentials {
-    email: string;
+    // email: string;
+    mobile: string;
     password: string;
 }
 
 export interface RegisterData {
-    name: string;
-    email: string;
+    // name: string;
+    // email: string;
+    mobile: string;
     password: string;
     password_confirmation: string;
 }
@@ -46,6 +48,8 @@ class AuthService {
     async logout(): Promise<void> {
         try {
             await apiClient.post(endpoints.auth.logout);
+        } catch (error) {
+            console.error(error);
         } finally {
             apiClient.clearTokens();
         }
