@@ -3,7 +3,16 @@
     "appName": "CoreKit",
     "home": "Home",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "loading": "Loading...",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "success": "Success",
+    "error": "Error"
   },
   "header": {
     "toggleTheme": "Toggle theme",
@@ -18,5 +27,48 @@
     "github": "GitHub",
     "twitter": "Twitter",
     "linkedin": "LinkedIn"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Enter your mobile and password",
+      "mobile": "Mobile Number",
+      "mobilePlaceholder": "09121234567",
+      "password": "Password",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign In",
+      "noAccount": "Don't have an account?",
+      "register": "Sign Up"
+    },
+    "register": {
+      "title": "Sign Up",
+      "subtitle": "Create a new account",
+      "mobile": "Mobile Number",
+      "mobilePlaceholder": "09121234567",
+      "password": "Password",
+      "passwordPlaceholder": "••••••••",
+      "passwordConfirmation": "Confirm Password",
+      "passwordConfirmationPlaceholder": "••••••••",
+      "submit": "Sign Up",
+      "hasAccount": "Already have an account?",
+      "login": "Sign In"
+    },
+    "logout": "Logout"
+  },
+  "validation": {
+    "required": "{{field}} is required",
+    "mobileRequired": "Mobile number is required",
+    "mobileLength": "Mobile number must be 11 digits",
+    "mobileInvalid": "Invalid mobile number",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least {{min}} characters",
+    "passwordMismatch": "Passwords do not match"
+  },
+  "errors": {
+    "loginFailed": "Invalid mobile or password",
+    "registerFailed": "Registration failed",
+    "networkError": "Network error",
+    "unknown": "Unknown error"
   }
 }

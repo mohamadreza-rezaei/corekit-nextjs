@@ -3,7 +3,16 @@
     "appName": "کورکیت",
     "home": "خانه",
     "about": "درباره",
-    "contact": "تماس"
+    "contact": "تماس",
+    "loading": "در حال بارگذاری...",
+    "submit": "ارسال",
+    "cancel": "لغو",
+    "save": "ذخیره",
+    "edit": "ویرایش",
+    "delete": "حذف",
+    "back": "بازگشت",
+    "success": "موفق",
+    "error": "خطا"
   },
   "header": {
     "toggleTheme": "تغییر تم",
@@ -18,5 +27,48 @@
     "github": "گیتهاب",
     "twitter": "توییتر",
     "linkedin": "لینکدین"
+  },
+  "auth": {
+    "login": {
+      "title": "ورود به حساب",
+      "subtitle": "شماره موبایل و پسورد خود را وارد کنید",
+      "mobile": "شماره موبایل",
+      "mobilePlaceholder": "09121234567",
+      "password": "پسورد",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "فراموشی پسورد؟",
+      "submit": "ورود",
+      "noAccount": "حساب ندارید؟",
+      "register": "ثبت‌نام"
+    },
+    "register": {
+      "title": "ثبت‌نام",
+      "subtitle": "حساب جدید بسازید",
+      "mobile": "شماره موبایل",
+      "mobilePlaceholder": "09121234567",
+      "password": "پسورد",
+      "passwordPlaceholder": "••••••••",
+      "passwordConfirmation": "تکرار پسورد",
+      "passwordConfirmationPlaceholder": "••••••••",
+      "submit": "ثبت‌نام",
+      "hasAccount": "حساب دارید؟",
+      "login": "ورود"
+    },
+    "logout": "خروج"
+  },
+  "validation": {
+    "required": "{{field}} الزامی است",
+    "mobileRequired": "شماره موبایل الزامی است",
+    "mobileLength": "شماره موبایل باید ۱۱ رقم باشد",
+    "mobileInvalid": "شماره موبایل نامعتبر است",
+    "passwordRequired": "پسورد الزامی است",
+    "passwordMin": "پسورد باید حداقل {{min}} کاراکتر باشد",
+    "passwordMismatch": "پسوردها مطابقت ندارند"
+  },
+  "errors": {
+    "loginFailed": "شماره موبایل یا پسورد اشتباه است",
+    "registerFailed": "ثبت‌نام ناموفق بود",
+    "networkError": "خطا در ارتباط با سرور",
+    "unknown": "خطای ناشناخته"
   }
 }
