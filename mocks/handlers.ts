@@ -1,7 +1,8 @@
 import { http, HttpResponse, delay } from 'msw';
+import { endpoints } from '@/lib/api/endpoints';
 
 export const handlers = [
-    http.post('/api/auth/login', async ({ request }) => {
+    http.post(endpoints.auth.login, async ({ request }) => {
         await delay(500);
 
         const body = await request.json() as { mobile: string; password: string };
@@ -37,7 +38,7 @@ export const handlers = [
         );
     }),
 
-    http.post('/api/auth/register', async ({ request }) => {
+    http.post(endpoints.auth.register, async ({ request }) => {
         await delay(500);
 
         const body = await request.json() as { mobile: string; password: string };
@@ -73,7 +74,7 @@ export const handlers = [
         });
     }),
 
-    http.post('/api/auth/logout', async () => {
+    http.post(endpoints.auth.logout, async () => {
         await delay(300);
 
         return HttpResponse.json({
@@ -82,7 +83,7 @@ export const handlers = [
         });
     }),
 
-    http.get('/api/auth/me', async ({ request }) => {
+    http.get(endpoints.auth.me, async ({ request }) => {
         await delay(300);
 
         const authHeader = request.headers.get('authorization');
