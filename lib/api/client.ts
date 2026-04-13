@@ -17,8 +17,9 @@ class ApiClient {
     private refreshToken: string | null = null;
     private onUnauthorized: (() => void) | null = null;
 
-    constructor(baseUrl: string = endpoints.auth.login.split('/auth')[0]) {
-        this.baseUrl = baseUrl;
+    constructor(baseUrl?: string) {
+        // اگه baseUrl داده شده از اون استفاده کن، وگرنه از endpoints بگیر
+        this.baseUrl = baseUrl || API_BASE_URL;
     }
 
     setTokens(accessToken: string, refreshToken?: string): void {
@@ -51,6 +52,13 @@ class ApiClient {
     private buildUrl(endpoint: string, params?: Record<string, string | number>): string {
         let url = endpoint;
 
+        // اگه endpoint کامل بفرسته (http/https) مستقیم برگردون
+        if (endpoint.startsWith('http')) {
+            url = endpoint;
+        } else {
+            // وگرنه baseUrl رو اضافه کن
+            url = `${this.baseUrl}${endpoint}`;
+        }
 
         if (params) {
             const searchParams = new URLSearchParams(
@@ -89,8 +97,7 @@ class ApiClient {
     ): Promise<ApiResponse<T>> {
         const { method = 'GET', headers = {}, body, timeout = 30000 } = config;
 
-        const url = endpoint.startsWith('http') ? endpoint : this.buildUrl(endpoint);
-
+        const url = this.buildUrl(endpoint);
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), timeout);
 
@@ -161,6 +168,12 @@ class ApiClient {
     }
 }
 
-export { ApiClient };
+// ============================================
+// Export
+// ============================================
 
-export const apiClient = new ApiClient();
+// ✅ جدید: اضافه کردن متغیر سراسری API_BASE_URL
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+
+export { ApiClient };
+export const apiClient = new ApiClient(API_BASE_URL);

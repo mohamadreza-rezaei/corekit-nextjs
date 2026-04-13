@@ -1,5 +1,6 @@
 // src/lib/api/endpoints.ts
 
+// ✅ جدید: export کردن API_BASE_URL
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
 export const endpoints = {
@@ -8,9 +9,9 @@ export const endpoints = {
         sendOtp: `${API_BASE_URL}/auth/send-otp`,
         verifyOtp: `${API_BASE_URL}/auth/verify-otp`,
 
-        // ❌ حذف شده: لاگین با پسورد (دیگه نیاز نیست)
-        // login: `${API_BASE_URL}/auth/login`,
-        // register: `${API_BASE_URL}/auth/register`,
+        // ✅ جدید: لاگین با پسورد (اختیاری)
+        login: `${API_BASE_URL}/auth/login`,
+        register: `${API_BASE_URL}/auth/register`,
 
         logout: `${API_BASE_URL}/auth/logout`,
         refresh: `${API_BASE_URL}/auth/refresh`,
@@ -29,6 +30,8 @@ export const endpoints = {
 export const publicEndpoints = [
     endpoints.auth.sendOtp,
     endpoints.auth.verifyOtp,
+    endpoints.auth.login,
+    endpoints.auth.register,
 ] as const;
 
 // ✅ جدید: helper برای چک کردن endpoint عمومی
