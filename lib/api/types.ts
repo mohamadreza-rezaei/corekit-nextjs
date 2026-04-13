@@ -36,6 +36,10 @@ export interface PaginatedResponse<T> {
     };
 }
 
+// ============================================
+// Auth Types
+// ============================================
+
 export interface AuthTokens {
     access_token: string;
     refresh_token?: string;
@@ -49,4 +53,35 @@ export interface User {
     mobile: string;
     created_at: string;
     updated_at: string;
+}
+
+// ✅ جدید: پاسخ ارسال کد OTP
+export interface OtpSendResponse {
+    token: string; // توکن موقت ۶۰ کاراکتری
+}
+
+// ✅ جدید: پاسخ تایید کد OTP
+export interface OtpVerifyResponse {
+    user: User;
+    token: string; // توکن اصلی Sanctum
+}
+
+// ✅ جدید: پاسخ لاگین (برای سازگاری با کد قبلی)
+export interface LoginResponse {
+    user: User;
+    token: string; // در API جدید، token مستقیم برگردانده میشه
+}
+
+// ============================================
+// Request Types
+// ============================================
+
+export interface SendOtpRequest {
+    mobile: string;
+}
+
+export interface VerifyOtpRequest {
+    mobile: string;
+    token: string;
+    otp: string;
 }
