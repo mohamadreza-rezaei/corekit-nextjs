@@ -14,6 +14,15 @@ import { Alert } from '@/components/ui/Alert';
 import { Loading } from '@/components/ui/Loading';
 
 // ============================================
+// Helper
+// ============================================
+
+function toEnglishDigits(str: string): string {
+    const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+    return str.replace(/[۰-۹]/g, (d) => String(persianDigits.indexOf(d)));
+}
+
+// ============================================
 // Validation Schema
 // ============================================
 
@@ -45,12 +54,16 @@ export default function LoginPage() {
         register,
         handleSubmit,
         formState: { errors },
+        setValue,
+        watch,
     } = useForm<LoginFormData>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
             mobile: '',
         },
     });
+
+    const mobileValue = watch('mobile');
 
     // ============================================
     // Effects
@@ -71,6 +84,16 @@ export default function LoginPage() {
             router.push(`/login/verify?token=${token}&mobile=${mobile}`);
         }
     }, [searchParams, router]);
+
+    // تبدیل خودکار اعداد فارسی به انگلیسی
+    useEffect(() => {
+        if (mobileValue) {
+            const english = toEnglishDigits(mobileValue);
+            if (english !== mobileValue) {
+                setValue('mobile', english);
+            }
+        }
+    }, [mobileValue, setValue]);
 
     // تایمر شمارش معکوس
     useEffect(() => {
@@ -122,12 +145,12 @@ export default function LoginPage() {
 
     return (
         <div
-            className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 px-4 py-12"
+            className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-12"
             dir={direction}
         >
             <div className="w-full max-w-md">
                 {/* Card */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-2xl overflow-hidden">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
                     {/* Header */}
                     <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 px-8 py-8 text-center">
                         <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
