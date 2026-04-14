@@ -1,3 +1,5 @@
+// src/contexts/AuthContext.tsx
+
 'use client';
 
 import {
@@ -29,8 +31,8 @@ interface OtpState {
 
 interface AuthContextType extends AuthState {
     // احراز هویت با OTP
-    sendOtp: (mobile: string) => Promise<void>;
-    verifyOtp: (otp: string) => Promise<void>;
+    sendOtp: (mobile: string) => Promise<{ token: string }>;
+    verifyOtp: (otp: string, token?: string) => Promise<void>;
 
     // احراز هویت با پسورد (اختیاری)
     loginWithPassword: (mobile: string, password: string) => Promise<void>;
@@ -109,18 +111,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             mobile,
             expiresAt: Date.now() + 60000, // ۶۰ ثانیه
         });
+
+        return response;
     }, []);
 
-    const verifyOtp = useCallback(async (otp: string) => {
-        if (!otpState.mobile || !otpState.token) {
-            throw new Error('OTP token not found. Please request a new code.');
+    const verifyOtp = useCallback(async (otp: string, token?: string) => {
+        const otpToken = token || otpState.token;
+        const otpMobile = otpState.mobile;
+
+        if (!otpMobile || !otpToken) {
+            throw new Error('otpTokenNotFound');
         }
 
-        const response = await authService.verifyOtp(
-            otpState.mobile,
-            otp,
-            otpState.token
-        );
+        const response = await authService.verifyOtp(otpMobile, otp, otpToken);
 
         // پاک کردن state موقت OTP
         setOtpState({

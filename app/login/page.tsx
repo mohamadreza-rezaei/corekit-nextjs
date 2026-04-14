@@ -9,7 +9,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getTranslation } from '@/utils/translations';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { Loading } from '@/components/ui/Loading';
 
@@ -56,7 +55,6 @@ export default function LoginPage() {
     const [countdown, setCountdown] = useState(0);
 
     const {
-        register,
         handleSubmit,
         formState: { errors },
         setValue,
@@ -132,12 +130,10 @@ export default function LoginPage() {
         setIsSubmitting(true);
 
         try {
-            console.log('📤 Sending OTP to:', data.mobile);
-            await sendOtp(data.mobile);
-            console.log('✅ OTP sent successfully');
-            router.push(`/login/verify?mobile=${data.mobile}`);
+            const response = await sendOtp(data.mobile);
+            // ✅ توکن رو هم توی URL بفرست
+            router.push(`/login/verify?mobile=${data.mobile}&token=${response.token}`);
         } catch (err) {
-            console.error('❌ OTP Error:', err);
             const message = err instanceof Error ? err.message : 'unknown';
             setError(getTranslation(language, message));
         } finally {

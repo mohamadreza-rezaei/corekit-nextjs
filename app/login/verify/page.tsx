@@ -133,12 +133,15 @@ export default function VerifyPage() {
         inputRefs.current[3]?.focus();
     };
 
+    // توی صفحه verify، token رو از URL بخون و ذخیره کن
+    const token = searchParams.get('token') || '';
+
     const onSubmit = async (data: VerifyFormData) => {
         setError('');
         setIsSubmitting(true);
 
         try {
-            await verifyOtp(data.otp);
+            await verifyOtp(data.otp, token);
             router.push('/dashboard');
         } catch (err) {
             const message = err instanceof Error ? err.message : 'unknown';

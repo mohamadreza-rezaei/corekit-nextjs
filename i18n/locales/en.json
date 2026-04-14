@@ -78,6 +78,7 @@
     "otpInvalid": "Invalid verification code",
     "otpExpired": "This code has expired",
     "otpMaxAttempts": "Maximum attempts exceeded. Please try again later",
-    "otpWait": "Please wait {{seconds}} seconds before requesting a new code"
+    "otpWait": "Please wait {{seconds}} seconds before requesting a new code",
+    "otpTokenNotFound": "Session expired. Please request a new code."
   }
 }
