@@ -22,6 +22,11 @@ function toEnglishDigits(str: string): string {
     return str.replace(/[۰-۹]/g, (d) => String(persianDigits.indexOf(d)));
 }
 
+function isValidMobile(value: string): boolean {
+    const english = toEnglishDigits(value);
+    return /^09\d{9}$/.test(english);
+}
+
 // ============================================
 // Validation Schema
 // ============================================
@@ -31,7 +36,7 @@ const loginSchema = z.object({
         .string()
         .min(11, 'validation.mobileLength')
         .max(11, 'validation.mobileLength')
-        .regex(/^09\d{9}$/, 'validation.mobileInvalid'),
+        .refine(isValidMobile, 'validation.mobileInvalid'),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -110,17 +115,30 @@ export default function LoginPage() {
     // Handlers
     // ============================================
 
+    const handleMobileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+
+        // فقط اعداد فارسی و انگلیسی
+        const filtered = value.replace(/[^\d۰-۹]/g, '');
+
+        // حداکثر ۱۱ کاراکتر
+        if (filtered.length <= 11) {
+            setValue('mobile', filtered);
+        }
+    };
+
     const onSubmit = async (data: LoginFormData) => {
         setError('');
         setIsSubmitting(true);
 
         try {
+            console.log('📤 Sending OTP to:', data.mobile);
             await sendOtp(data.mobile);
-
-            // ریدایرکت به صفحه تایید با توکن
+            console.log('✅ OTP sent successfully');
             router.push(`/login/verify?mobile=${data.mobile}`);
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'unknown_error';
+            console.error('❌ OTP Error:', err);
+            const message = err instanceof Error ? err.message : 'unknown';
             setError(getTranslation(language, message));
         } finally {
             setIsSubmitting(false);
@@ -145,17 +163,17 @@ export default function LoginPage() {
 
     return (
         <div
-            className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-12"
+            className="min-h-[calc(100vh-200px)] flex items-center justify-center px-4 py-8"
             dir={direction}
         >
             <div className="w-full max-w-md">
                 {/* Card */}
                 <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 px-8 py-8 text-center">
-                        <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 px-6 py-6 text-center">
+                        <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
                             <svg
-                                className="w-8 h-8 text-white"
+                                className="w-7 h-7 text-white"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -168,16 +186,16 @@ export default function LoginPage() {
                                 />
                             </svg>
                         </div>
-                        <h1 className="text-2xl font-bold text-white">
+                        <h1 className="text-xl font-bold text-white">
                             {getTranslation(language, 'auth.login.title')}
                         </h1>
-                        <p className="text-blue-100 mt-2 text-sm">
+                        <p className="text-blue-100 mt-1 text-sm">
                             {getTranslation(language, 'auth.login.subtitle')}
                         </p>
                     </div>
 
                     {/* Form */}
-                    <form onSubmit={handleSubmit(onSubmit)} className="p-8 space-y-6">
+                    <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-5">
                         {error && (
                             <Alert
                                 type="error"
@@ -186,19 +204,40 @@ export default function LoginPage() {
                         )}
 
                         <div className="space-y-2">
-                            <Input
-                                {...register('mobile')}
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                {getTranslation(language, 'auth.login.mobile')}
+                            </label>
+                            <input
                                 type="tel"
-                                label={getTranslation(language, 'auth.login.mobile')}
+                                inputMode="numeric"
+                                maxLength={11}
+                                value={mobileValue}
+                                onChange={handleMobileChange}
                                 placeholder={getTranslation(language, 'auth.login.mobilePlaceholder')}
-                                error={errors.mobile ? getTranslation(language, errors.mobile.message as string) : undefined}
-                                autoComplete="tel"
-                                className="text-center text-lg tracking-widest"
+                                className={`
+                  w-full px-4 py-3 rounded-xl text-center text-lg tracking-widest
+                  border-2 bg-gray-50 dark:bg-gray-900
+                  text-gray-900 dark:text-white
+                  placeholder:text-gray-400 dark:placeholder:text-gray-500
+                  transition-all duration-200
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                  ${errors.mobile
+                                    ? 'border-red-500 focus:ring-red-500'
+                                    : 'border-gray-200 dark:border-gray-700'
+                                }
+                `}
                                 dir="ltr"
+                                autoComplete="tel"
                             />
-                            <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
-                                {getTranslation(language, 'auth.login.mobileHint')}
-                            </p>
+                            {errors.mobile ? (
+                                <p className="text-sm text-red-600 dark:text-red-400 text-center">
+                                    {getTranslation(language, errors.mobile.message as string)}
+                                </p>
+                            ) : (
+                                <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+                                    {getTranslation(language, 'auth.login.mobileHint')}
+                                </p>
+                            )}
                         </div>
 
                         <Button
@@ -221,7 +260,7 @@ export default function LoginPage() {
                 </div>
 
                 {/* Footer Text */}
-                <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-6">
+                <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-4">
                     {getTranslation(language, 'auth.login.terms')}
                 </p>
             </div>

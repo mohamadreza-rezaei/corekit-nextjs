@@ -13,15 +13,6 @@ import { Alert } from '@/components/ui/Alert';
 import { Loading } from '@/components/ui/Loading';
 
 // ============================================
-// Helper
-// ============================================
-
-function toEnglishDigits(str: string): string {
-    const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
-    return str.replace(/[۰-۹]/g, (d) => String(persianDigits.indexOf(d)));
-}
-
-// ============================================
 // Validation Schema
 // ============================================
 
@@ -126,21 +117,18 @@ export default function VerifyPage() {
 
     const handlePaste = (e: React.ClipboardEvent) => {
         e.preventDefault();
-        const pastedData = e.clipboardData.getData('text').slice(0, 4);
+        const pastedData = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 4);
 
-        // تبدیل اعداد فارسی به انگلیسی
-        const englishData = toEnglishDigits(pastedData);
+        if (!/^\d{4}$/.test(pastedData)) return;
 
-        if (!/^\d{4}$/.test(englishData)) return;
-
-        const otpArray = englishData.split('');
+        const otpArray = pastedData.split('');
         otpArray.forEach((digit, index) => {
             setValue(`otp.${index}`, digit);
             if (inputRefs.current[index]) {
                 inputRefs.current[index]!.value = digit;
             }
         });
-        setValue('otp', englishData);
+        setValue('otp', pastedData);
 
         inputRefs.current[3]?.focus();
     };
@@ -203,17 +191,17 @@ export default function VerifyPage() {
 
     return (
         <div
-            className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-12"
+            className="min-h-[calc(100vh-200px)] flex items-center justify-center px-4 py-8"
             dir={direction}
         >
             <div className="w-full max-w-md">
                 {/* Card */}
                 <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 px-8 py-8 text-center">
-                        <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 px-6 py-6 text-center">
+                        <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
                             <svg
-                                className="w-8 h-8 text-white"
+                                className="w-7 h-7 text-white"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -226,16 +214,16 @@ export default function VerifyPage() {
                                 />
                             </svg>
                         </div>
-                        <h1 className="text-2xl font-bold text-white">
+                        <h1 className="text-xl font-bold text-white">
                             {getTranslation(language, 'auth.verify.title')}
                         </h1>
-                        <p className="text-blue-100 mt-2 text-sm">
+                        <p className="text-blue-100 mt-1 text-sm">
                             {getTranslation(language, 'auth.verify.subtitle', { mobile: maskedMobile })}
                         </p>
                     </div>
 
                     {/* Form */}
-                    <form onSubmit={handleSubmit(onSubmit)} className="p-8 space-y-6">
+                    <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-5">
                         {error && (
                             <Alert
                                 type="error"
@@ -254,14 +242,14 @@ export default function VerifyPage() {
                                     maxLength={1}
                                     className={`
                     w-14 h-14 text-center text-xl font-bold rounded-xl
-                    border-2 bg-gray-50 dark:bg-gray-700
+                    border-2 bg-gray-50 dark:bg-gray-900
                     text-gray-900 dark:text-white
                     placeholder:text-gray-400 dark:placeholder:text-gray-500
                     transition-all duration-200
                     focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
                     ${errors.otp
                                         ? 'border-red-500 focus:ring-red-500'
-                                        : 'border-gray-200 dark:border-gray-600'
+                                        : 'border-gray-200 dark:border-gray-700'
                                     }
                   `}
                                     onChange={(e) => handleOtpChange(index, e.target.value)}
