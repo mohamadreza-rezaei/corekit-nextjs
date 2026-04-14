@@ -31,44 +31,53 @@
   "auth": {
     "login": {
       "title": "Sign In",
-      "subtitle": "Enter your mobile and password",
+      "subtitle": "Enter your mobile number",
       "mobile": "Mobile Number",
       "mobilePlaceholder": "09121234567",
-      "password": "Password",
-      "passwordPlaceholder": "••••••••",
-      "forgotPassword": "Forgot password?",
-      "submit": "Sign In",
+      "mobileHint": "Start with 09",
+      "submit": "Send Verification Code",
       "noAccount": "Don't have an account?",
-      "register": "Sign Up"
+      "register": "Sign Up",
+      "terms": "By continuing, you agree to our Terms of Service"
     },
-    "register": {
-      "title": "Sign Up",
-      "subtitle": "Create a new account",
-      "mobile": "Mobile Number",
-      "mobilePlaceholder": "09121234567",
-      "password": "Password",
-      "passwordPlaceholder": "••••••••",
-      "passwordConfirmation": "Confirm Password",
-      "passwordConfirmationPlaceholder": "••••••••",
-      "submit": "Sign Up",
-      "hasAccount": "Already have an account?",
-      "login": "Sign In"
+    "verify": {
+      "title": "Verify Number",
+      "subtitle": "We've sent a code to {{mobile}}",
+      "submit": "Verify & Sign In",
+      "resend": "Resend Code",
+      "countdown": "Resend code in {{seconds}}s",
+      "back": "Change mobile number"
     },
-    "logout": "Logout"
+    "logout": "Logout",
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome, {{name}}!",
+      "description": "This is your dashboard",
+      "profile": "Your Profile",
+      "name": "Name",
+      "email": "Email",
+      "mobile": "Mobile"
+    }
   },
   "validation": {
     "required": "{{field}} is required",
     "mobileRequired": "Mobile number is required",
     "mobileLength": "Mobile number must be 11 digits",
-    "mobileInvalid": "Invalid mobile number",
+    "mobileInvalid": "Invalid mobile number format",
     "passwordRequired": "Password is required",
     "passwordMin": "Password must be at least {{min}} characters",
-    "passwordMismatch": "Passwords do not match"
+    "passwordMismatch": "Passwords do not match",
+    "otpRequired": "Verification code is required",
+    "otpInvalid": "Verification code must be 4 digits"
   },
   "errors": {
     "loginFailed": "Invalid mobile or password",
     "registerFailed": "Registration failed",
-    "networkError": "Network error",
-    "unknown": "Unknown error"
+    "networkError": "Network error. Please check your connection",
+    "unknown": "Something went wrong",
+    "otpInvalid": "Invalid verification code",
+    "otpExpired": "This code has expired",
+    "otpMaxAttempts": "Maximum attempts exceeded. Please try again later",
+    "otpWait": "Please wait {{seconds}} seconds before requesting a new code"
   }
 }
