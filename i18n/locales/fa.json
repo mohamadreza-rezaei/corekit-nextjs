@@ -1,22 +1,84 @@
 {
   "common": {
-    "appName": "کورکیت",
+    "appName": "CoreKit",
     "home": "خانه",
-    "about": "درباره",
-    "contact": "تماس"
+    "about": "درباره ما",
+    "contact": "تماس",
+    "loading": "در حال بارگذاری...",
+    "submit": "ارسال",
+    "cancel": "انصراف",
+    "save": "ذخیره",
+    "edit": "ویرایش",
+    "delete": "حذف",
+    "back": "بازگشت",
+    "success": "موفق",
+    "error": "خطا"
   },
   "header": {
     "toggleTheme": "تغییر تم",
     "toggleLanguage": "تغییر زبان"
   },
   "home": {
-    "welcome": "به کورکیت خوش آمدید",
-    "description": "قالب استارتر نکست‌جی‌اس شما"
+    "welcome": "به CoreKit خوش آمدید",
+    "description": "قالب شروع کار Next.js شما"
   },
   "footer": {
     "rights": "تمامی حقوق محفوظ است.",
-    "github": "گیتهاب",
+    "github": "گیت‌هاب",
     "twitter": "توییتر",
     "linkedin": "لینکدین"
+  },
+  "auth": {
+    "login": {
+      "title": "ورود به حساب",
+      "subtitle": "شماره موبایل خود را وارد کنید",
+      "mobile": "شماره موبایل",
+      "mobilePlaceholder": "۰۹۱۲۱۲۳۴۵۶۷",
+      "mobileHint": "با ۰۹ شروع شود",
+      "submit": "ارسال کد تایید",
+      "noAccount": "حساب کاربری ندارید؟",
+      "register": "ثبت‌نام کنید",
+      "terms": "با ادامه دادن، قوانین و مقررات را می‌پذیرید"
+    },
+    "verify": {
+      "title": "تایید شماره",
+      "subtitle": "کد تایید به شماره {{mobile}} ارسال شد",
+      "submit": "تایید و ورود",
+      "resend": "ارسال مجدد کد",
+      "countdown": "ارسال مجدد کد تا {{seconds}} ثانیه دیگر",
+      "back": "تغییر شماره موبایل"
+    },
+    "logout": "خروج",
+    "dashboard": {
+      "title": "داشبورد",
+      "welcome": "سلام {{name}}!",
+      "description": "این صفحه داشبورد شماست",
+      "profile": "پروفایل شما",
+      "name": "نام",
+      "email": "ایمیل",
+      "mobile": "موبایل"
+    }
+  },
+  "validation": {
+    "required": "{{field}} الزامی است",
+    "mobileRequired": "شماره موبایل الزامی است",
+    "mobileLength": "شماره موبایل باید ۱۱ رقم باشد",
+    "mobileInvalid": "فرمت شماره موبایل نامعتبر است",
+    "passwordRequired": "رمز عبور الزامی است",
+    "passwordMin": "رمز عبور باید حداقل {{min}} کاراکتر باشد",
+    "passwordMismatch": "رمزهای عبور یکسان نیستند",
+    "otpRequired": "کد تایید الزامی است",
+    "otpInvalid": "کد تایید باید ۴ رقم باشد"
+  },
+  "errors": {
+    "loginFailed": "شماره موبایل یا رمز عبور اشتباه است",
+    "registerFailed": "ثبت‌نام ناموفق بود",
+    "networkError": "خطای شبکه. اتصال اینترنت را بررسی کنید",
+    "unknown": "مشکلی پیش آمد",
+    "otpInvalid": "کد تایید نامعتبر است",
+    "otpExpired": "این کد منقضی شده است",
+    "otpMaxAttempts": "تعداد تلاش‌ها به حداکثر رسیده است. لطفاً بعداً تلاش کنید",
+    "otpWait": "لطفاً {{seconds}} ثانیه صبر کنید",
+    "otpTokenNotFound": "جلسه منقضی شده. لطفاً کد جدید درخواست کنید."
   }
 }

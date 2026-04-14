@@ -1,6 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { ApiClient } from '@/lib/api/client';
-import { UnauthorizedError, ValidationError, NetworkError } from '@/lib/api/errors';
+import { ApiClient, API_BASE_URL } from '@/lib/api/client';
+import {
+    UnauthorizedError,
+    ValidationError,
+    NetworkError,
+    ApiError
+} from '@/lib/api/errors';
 
 global.fetch = vi.fn();
 
@@ -8,39 +13,42 @@ describe('ApiClient', () => {
     let client: ApiClient;
 
     beforeEach(() => {
-        client = new ApiClient('http://localhost:3000/api');
+        client = new ApiClient(API_BASE_URL);
         vi.clearAllMocks();
     });
 
     describe('request', () => {
         it('should make successful GET request', async () => {
-            const mockResponse = { data: { id: 1, name: 'Test' }, success: true };
+            // API مستقیم data رو برمی‌گردونه
+            const mockData = { id: 1, name: 'Test' };
+
             (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: true,
-                json: async () => mockResponse,
+                json: async () => mockData,
             });
 
             const result = await client.get<{ id: number; name: string }>('/users/1');
 
-            expect(result.data).toEqual({ id: 1, name: 'Test' });
+            expect(result.data).toEqual(mockData);
             expect(global.fetch).toHaveBeenCalledWith(
-                'http://localhost:3000/api/users/1',
+                `${API_BASE_URL}/users/1`,
                 expect.objectContaining({ method: 'GET' })
             );
         });
 
         it('should make successful POST request with body', async () => {
-            const mockResponse = { data: { id: 1 }, success: true };
+            const mockData = { id: 1 };
+
             (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: true,
-                json: async () => mockResponse,
+                json: async () => mockData,
             });
 
             const result = await client.post<{ id: number }>('/users', { name: 'New User' });
 
-            expect(result.data).toEqual({ id: 1 });
+            expect(result.data).toEqual(mockData);
             expect(global.fetch).toHaveBeenCalledWith(
-                'http://localhost:3000/api/users',
+                `${API_BASE_URL}/users`,
                 expect.objectContaining({
                     method: 'POST',
                     body: JSON.stringify({ name: 'New User' }),
@@ -51,10 +59,10 @@ describe('ApiClient', () => {
         it('should include Authorization header when token is set', async () => {
             client.setTokens('test-token');
 
-            const mockResponse = { data: {}, success: true };
+            const mockData = {};
             (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: true,
-                json: async () => mockResponse,
+                json: async () => mockData,
             });
 
             await client.get('/users');
@@ -70,7 +78,11 @@ describe('ApiClient', () => {
         });
 
         it('should throw UnauthorizedError on 401', async () => {
-            const mockResponse = { message: 'Unauthorized', code: 'UNAUTHORIZED' };
+            const mockResponse = {
+                message: 'Unauthorized',
+                code: 'UNAUTHORIZED'
+            };
+
             (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: false,
                 status: 401,
@@ -84,15 +96,16 @@ describe('ApiClient', () => {
             const mockResponse = {
                 message: 'Validation failed',
                 code: 'VALIDATION_ERROR',
-                errors: { email: ['The email is required'] },
+                errors: { mobile: ['The mobile field is required'] },
             };
+
             (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: false,
                 status: 422,
                 json: async () => mockResponse,
             });
 
-            await expect(client.post('/register', {})).rejects.toThrow(ValidationError);
+            await expect(client.post('/auth/send-otp', {})).rejects.toThrow(ValidationError);
         });
 
         it('should throw NetworkError on network failure', async () => {
@@ -122,6 +135,33 @@ describe('ApiClient', () => {
 
             expect(callback).toHaveBeenCalled();
         });
+
+        it('should include credentials for cookie-based auth', async () => {
+            const mockData = {};
+            (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+                ok: true,
+                json: async () => mockData,
+            });
+
+            await client.get('/users');
+
+            expect(global.fetch).toHaveBeenCalledWith(
+                expect.any(String),
+                expect.objectContaining({
+                    credentials: 'include',
+                })
+            );
+        });
+
+        it('should handle unknown errors gracefully', async () => {
+            (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+                ok: false,
+                status: 0,
+                json: async () => ({ message: 'Unknown error' }),
+            });
+
+            await expect(client.get('/users')).rejects.toThrow(ApiError);
+        });
     });
 
     describe('tokens', () => {
@@ -129,11 +169,26 @@ describe('ApiClient', () => {
             client.setTokens('access-token', 'refresh-token');
             client.clearTokens();
 
-            // Tokens are internal, so we verify by making a request
-            const mockResponse = { data: {}, success: true };
+            const mockData = {};
             (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
                 ok: true,
-                json: async () => mockResponse,
+                json: async () => mockData,
+            });
+
+            client.get('/users');
+
+            const fetchCall = (global.fetch as ReturnType<typeof vi.fn>).mock.calls[0];
+            const headers = fetchCall[1].headers as Record<string, string>;
+            expect(headers['Authorization']).toBeUndefined();
+        });
+
+        it('should handle refresh token', () => {
+            client.setTokens('access-token', 'refresh-token');
+
+            const mockData = {};
+            (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+                ok: true,
+                json: async () => mockData,
             });
 
             client.get('/users');
@@ -141,11 +196,29 @@ describe('ApiClient', () => {
             expect(global.fetch).toHaveBeenCalledWith(
                 expect.any(String),
                 expect.objectContaining({
-                    headers: expect.not.objectContaining({
-                        'Authorization': expect.any(String),
+                    headers: expect.objectContaining({
+                        'Authorization': 'Bearer access-token',
                     }),
                 })
             );
+        });
+    });
+
+    describe('buildUrl', () => {
+        it('should build URL with query params', () => {
+            const url = client.buildUrl('/users', { page: 1, limit: 10 });
+            expect(url).toContain('page=1');
+            expect(url).toContain('limit=10');
+        });
+
+        it('should prepend baseUrl to endpoint', () => {
+            const url = client.buildUrl('/users');
+            expect(url).toBe(`${API_BASE_URL}/users`);
+        });
+
+        it('should return full URL as-is if already complete', () => {
+            const url = client.buildUrl('https://other-api.com/users');
+            expect(url).toBe('https://other-api.com/users');
         });
     });
 });

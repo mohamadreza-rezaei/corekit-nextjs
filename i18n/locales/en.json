@@ -3,7 +3,16 @@
     "appName": "CoreKit",
     "home": "Home",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "loading": "Loading...",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "success": "Success",
+    "error": "Error"
   },
   "header": {
     "toggleTheme": "Toggle theme",
@@ -18,5 +27,58 @@
     "github": "GitHub",
     "twitter": "Twitter",
     "linkedin": "LinkedIn"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Enter your mobile number",
+      "mobile": "Mobile Number",
+      "mobilePlaceholder": "09121234567",
+      "mobileHint": "Start with 09",
+      "submit": "Send Verification Code",
+      "noAccount": "Don't have an account?",
+      "register": "Sign Up",
+      "terms": "By continuing, you agree to our Terms of Service"
+    },
+    "verify": {
+      "title": "Verify Number",
+      "subtitle": "We've sent a code to {{mobile}}",
+      "submit": "Verify & Sign In",
+      "resend": "Resend Code",
+      "countdown": "Resend code in {{seconds}}s",
+      "back": "Change mobile number"
+    },
+    "logout": "Logout",
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome, {{name}}!",
+      "description": "This is your dashboard",
+      "profile": "Your Profile",
+      "name": "Name",
+      "email": "Email",
+      "mobile": "Mobile"
+    }
+  },
+  "validation": {
+    "required": "{{field}} is required",
+    "mobileRequired": "Mobile number is required",
+    "mobileLength": "Mobile number must be 11 digits",
+    "mobileInvalid": "Invalid mobile number format",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least {{min}} characters",
+    "passwordMismatch": "Passwords do not match",
+    "otpRequired": "Verification code is required",
+    "otpInvalid": "Verification code must be 4 digits"
+  },
+  "errors": {
+    "loginFailed": "Invalid mobile or password",
+    "registerFailed": "Registration failed",
+    "networkError": "Network error. Please check your connection",
+    "unknown": "Something went wrong",
+    "otpInvalid": "Invalid verification code",
+    "otpExpired": "This code has expired",
+    "otpMaxAttempts": "Maximum attempts exceeded. Please try again later",
+    "otpWait": "Please wait {{seconds}} seconds before requesting a new code",
+    "otpTokenNotFound": "Session expired. Please request a new code."
   }
 }
